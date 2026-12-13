@@ -99,7 +99,15 @@ namespace MetaFrm.Razor
 
             if (this.ProfileViewModel.ProfileModel.AccessCodeVisible && !this._isFocusElement)
             {
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while Profile.OnAfterRenderAsync() inputaccesscode");
+                }
+
                 this._isFocusElement = true;
             }
         }
@@ -248,7 +256,7 @@ namespace MetaFrm.Razor
                 if (response != null && response.Status == Status.OK)
                 {
                     this.Search();
-                    this.StateHasChanged();
+                    //this.StateHasChanged();
                 }
             }
         }
@@ -313,7 +321,15 @@ namespace MetaFrm.Razor
         private async Task OnClickFunctionAsync(string action)
         {
             await Task.Delay(100);
-            ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
+
+            try
+            {
+                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
+            }
+            catch (Exception ex)
+            {
+                Factory.Logger.Error(ex, "Error while Profile.OnClickFunctionAsync() inputaccesscode");
+            }
         }
 
         private void Withdrawal()
@@ -436,7 +452,14 @@ namespace MetaFrm.Razor
         {
             if (args.Key == "Enter" && this.ProfileViewModel.ProfileModel.AccessCodeVisible && this.ProfileViewModel.ProfileModel.AccessCode == this.ProfileViewModel.ProfileModel.InputAccessCode)
             {
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while Profile.InputAccessCodeKeydown() password");
+                }
             }
         }
 
@@ -580,7 +603,15 @@ namespace MetaFrm.Razor
             {
                 this.Scale += 0.1M;
                 await this.SetScale();
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "zoomout");
+
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "zoomout");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while Profile.ZoomIn() zoomout");
+                }
             }
         }
         private async Task ZoomOut()
@@ -596,7 +627,15 @@ namespace MetaFrm.Razor
             {
                 this.Scale -= 0.1M;
                 await this.SetScale();
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "zoomin");
+
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "zoomin");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while Profile.ZoomOut() zoomin");
+                }
             }
         }
         private async Task SetScale()
@@ -604,7 +643,15 @@ namespace MetaFrm.Razor
             if (this.JSRuntime != null)
             {
                 this.SetItemAsStringAsync("Viewport.Scale", $"{this.Scale:0.#}");
-                await this.JSRuntime.InvokeVoidAsync("SetViewportScale", "", $"{this.Scale:0.#}");
+
+                try
+                {
+                    await this.JSRuntime.InvokeVoidAsync("SetViewportScale", "", $"{this.Scale:0.#}");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while Profile.SetScale() SetViewportScale {0}", this.Scale);
+                }
             }
         }
         #endregion
